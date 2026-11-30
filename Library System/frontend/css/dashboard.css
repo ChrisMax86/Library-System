@@ -1,0 +1,39 @@
+/* dashboard.css */
+.page-section {
+    margin-bottom: 25px;
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-warning {
+    color: var(--warning);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.book-card .btn {
+    min-width: 72px;
+}
+
+.book-card .btn:disabled {
+    background: #aeb1bd;
+}
+
+.badge.warning {
+    color: #9b6500;
+    background: #fff1d3;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}

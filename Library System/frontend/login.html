@@ -1,0 +1,50 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxino Library Management System - Login</title>
+
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<main class="login-page">
+    <section class="login-card">
+        <div class="library-logo">📚</div>
+
+        <h1>Maxino Library</h1>
+
+        <p class="tagline">
+            A smarter way to manage books and borrowers.
+        </p>
+
+        <form id="loginForm" class="login-form">
+            <div class="form-group">
+                <label for="email">Gmail or email</label>
+                <input id="email" type="email" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" required autocomplete="current-password">
+            </div>
+
+            <button class="btn full" type="submit">
+                Sign in
+            </button>
+        </form>
+
+        <p class="demo-note">
+            Use your library account email and password to sign in.
+        </p>
+    </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

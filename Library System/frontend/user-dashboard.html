@@ -1,0 +1,151 @@
+<!-- user-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxino Library Management System - User Dashboard</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div class="brand-text">
+                <h1>Maxino Library</h1>
+                <small>Borrower Portal</small>
+            </div>
+        </div>
+
+        <div class="nav-label">User Menu</div>
+
+        <button class="nav-link active" onclick="goToTop()">
+            🏠 <span>Dashboard</span>
+        </button>
+
+        <button class="nav-link" onclick="document.getElementById('booksPanel').scrollIntoView()">
+            📖 <span>Browse Books</span>
+        </button>
+
+        <button class="nav-link" onclick="document.getElementById('myBooksPanel').scrollIntoView()">
+            📕 <span>My Borrowed Books</span>
+        </button>
+
+        <button class="nav-link" onclick="logout()">
+            🚪 <span>Log out</span>
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Welcome, <span id="userName">User</span></h2>
+                <p>Find a book and borrow it from the library.</p>
+            </div>
+
+            <div class="profile">
+                <div>
+                    <strong id="userClassification">Student</strong>
+                    <small>Borrower</small>
+                </div>
+                <div class="avatar" id="userAvatar">U</div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <h3 id="availableBooks">0</h3>
+                <p>Available Books</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📕</div>
+                <h3 id="myBorrowedCount">0</h3>
+                <p>My Borrowed Books</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔢</div>
+                <h3>5</h3>
+                <p>Maximum Borrowing Limit</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3 id="remainingLimit">5</h3>
+                <p>Remaining Borrowing Slots</p>
+            </div>
+        </section>
+
+        <section class="panel borrowing-notice">
+    <div class="notice-icon">ℹ️</div>
+
+    <div>
+        <h3>Borrowing limit: 5 books</h3>
+
+        <p>
+            You can borrow up to five books at a time.
+            When you return a book, the administrator must clear
+            the borrowing record.
+        </p>
+    </div>
+</section>
+
+        <section id="booksPanel" class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Find a Book</h3>
+                    <p>Find a book using its title or ISBN.</p>
+                </div>
+
+                <input
+                    id="bookSearch"
+                    class="search-box"
+                    type="search"
+                    placeholder="Book title or ISBN"
+                    aria-label="Find a book by title or ISBN"
+                    oninput="renderBooks()">
+            </div>
+
+            <div id="booksGrid" class="book-grid"></div>
+        </section>
+
+        <section id="myBooksPanel" class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>My Borrowed Books</h3>
+                    <p>The administrator clears this record after return.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Author</th>
+                        <th>Date Borrowed</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody id="myBooksTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/user-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!-- admin-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxino Library Management System - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div class="brand-text">
+                <h1>Maxino Library</h1>
+                <small>Administrator Panel</small>
+            </div>
+        </div>
+
+        <div class="nav-label">Admin Menu</div>
+
+        <button class="nav-link active" onclick="goToTop()">
+            🏠 <span>Dashboard</span>
+        </button>
+
+        <button class="nav-link" onclick="document.getElementById('booksPanel').scrollIntoView()">
+            📚 <span>Manage Books</span>
+        </button>
+
+        <button class="nav-link" onclick="document.getElementById('borrowingsPanel').scrollIntoView()">
+            📋 <span>Borrowed Books</span>
+        </button>
+
+        <button class="nav-link" onclick="document.getElementById('accountsPanel').scrollIntoView()">
+            👥 <span>Manage Accounts</span>
+        </button>
+
+        <button class="nav-link" onclick="logout()">
+            🚪 <span>Log out</span>
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Manage books and borrower records.</p>
+            </div>
+
+            <div class="profile">
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <small>System Administrator</small>
+                </div>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <h3 id="totalBooks">0</h3>
+                <p>Total Books</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📤</div>
+                <h3 id="totalBorrowed">0</h3>
+                <p>Active Borrowings</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <h3 id="availableBooks">0</h3>
+                <p>Available Copies</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h3 id="totalUsers">0</h3>
+                <p>Borrowers</p>
+            </div>
+        </section>
+
+        <section id="booksPanel" class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Book Management</h3>
+                    <p>Manage books and find a book by title or ISBN.</p>
+                </div>
+
+                <div>
+                    <input
+                        id="bookSearch"
+                        class="search-box"
+                        type="search"
+                        placeholder="Book title or ISBN"
+                        aria-label="Search books by title or ISBN"
+                        oninput="renderBooks()">
+
+                    <button class="btn" onclick="openBookModal()">
+                        + Add Book
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Copies</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="booksTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="borrowingsPanel" class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Borrowed Books</h3>
+                    <p>Clear a borrowing record after the book is returned.</p>
+                </div>
+
+                <input
+                    id="borrowSearch"
+                    class="search-box"
+                    type="search"
+                    placeholder="Borrower, book, or ISBN"
+                    aria-label="Search borrowing records"
+                    oninput="renderBorrowings()">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Borrower</th>
+                        <th>Classification</th>
+                        <th>Book</th>
+                        <th>Date Borrowed</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="borrowingsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- accountsPanel moved here inside <main> -->
+        <section id="accountsPanel" class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Account Management</h3>
+                    <p>Create accounts for administrators, students, visitors, and employees.</p>
+                </div>
+
+                <div>
+                    <button class="btn" onclick="openAccountModal()">
+                        + Add Account
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Access Role</th>
+                        <th>Classification</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="accountsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Book Modal -->
+<div id="bookModal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle">Add Book</h3>
+            <button class="close-modal" onclick="closeBookModal()">×</button>
+        </div>
+
+        <form id="bookForm">
+            <input type="hidden" id="bookId">
+
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label>Book title</label>
+                    <input id="bookTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Author</label>
+                    <input id="bookAuthor" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <input id="bookCategory" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ISBN</label>
+                    <input id="bookIsbn" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total copies</label>
+                    <input id="bookCopies" type="number" min="1" required>
+                </div>
+
+                <div class="form-group full">
+                    <button class="btn" type="submit">Save Book</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="accountModal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="accountModalTitle">Add Account</h3>
+
+            <button class="close-modal"
+                    onclick="closeAccountModal()">
+                ×
+            </button>
+        </div>
+
+        <form id="accountForm">
+            <input type="hidden" id="accountId">
+
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label for="accountName">Full name</label>
+                    <input id="accountName" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="accountEmail">Email address</label>
+                    <input id="accountEmail"
+                           type="email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="accountRole">Access role</label>
+
+                    <select id="accountRole" required>
+                        <option value="user">User</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="accountClassification">
+                        Classification
+                    </label>
+
+                    <select id="accountClassification" required>
+                        <option value="student">Student</option>
+                        <option value="visitor">Visitor</option>
+                        <option value="employee">Employee</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <button class="btn" type="submit">
+                        Save Account
+                    </button>
+                </div>
+
+                <div class="form-group full">
+                    <label for="accountPassword">
+                        New password (leave blank to keep current)
+                    </label>
+                <input id="accountPassword" type="password" autocomplete="new-password">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/admin-dashboard.js"></script>
+</body>
+</html>
